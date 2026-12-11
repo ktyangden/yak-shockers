@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yak Shockers — Himalayan Showdown</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐂</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="vendor/peerjs.min.js"></script>
+  <script>
+    // Optional TURN server for friends on strict networks. Example:
+    // window.YAK_TURN = { urls: 'turn:your.turn.server:3478', username: 'user', credential: 'pass' };
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ===== Main menu ===== -->
+  <div id="menu" class="screen">
+    <div class="panel menu-panel">
+      <h1 class="logo">YAK<span>SHOCKERS</span></h1>
+      <p class="tag">Himalayan Showdown — knives, bows, spears &amp; chili bombs</p>
+
+      <label class="lbl">Your name</label>
+      <input id="nameInput" maxlength="14" placeholder="Brave Yak" />
+
+      <div class="costume">
+        <label class="lbl">Fur colour</label>
+        <div id="furSwatches" class="swatches"></div>
+        <div class="row2">
+          <div><label class="lbl">Hat</label><select id="hatSelect"></select></div>
+          <div><label class="lbl">Accessory</label><select id="accSelect"></select></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnCreate" class="btn primary">Create Lobby</button>
+        <div class="join-row">
+          <input id="codeInput" maxlength="5" placeholder="CODE" />
+          <button id="btnJoin" class="btn">Join</button>
+        </div>
+        <button id="btnPractice" class="btn ghost">Practice vs Bots (offline)</button>
+      </div>
+      <p id="menuMsg" class="msg"></p>
+    </div>
+    <div class="help panel">
+      <h3>Controls</h3>
+      <p><b>WASD</b> move · <b>Space</b> jump · <b>Mouse</b> aim · <b>Click</b> attack</p>
+      <p><b>1–6</b> / wheel switch weapon · <b>Q</b> throw chili bomb · <b>R</b> reload</p>
+      <p><b>Tab</b> scoreboard · <b>M</b> mute · <b>Esc</b> menu</p>
+      <h3>Arsenal</h3>
+      <p>🔪 Knife · 🏹 Bow &amp; Arrow · 🔱 Spear · 🎯 Khuru Darts · 🪨 Slingshot · 🧊 Hailstone Blaster · 🌶️ Chili Bomb</p>
+    </div>
+  </div>
+
+  <!-- ===== Lobby ===== -->
+  <div id="lobby" class="screen hidden">
+    <div class="panel lobby-panel">
+      <h2>Lobby</h2>
+      <div class="code-box">
+        <span>Code</span><b id="lobbyCode">-----</b>
+        <button id="btnCopy" class="btn small">Copy invite link</button>
+      </div>
+      <ul id="playerList" class="players"></ul>
+      <div id="hostControls">
+        <div class="row2">
+          <div><label class="lbl">Kills to win</label>
+            <select id="killSelect"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+          <div><label class="lbl">Bots</label>
+            <div class="bot-row"><button id="btnBotMinus" class="btn small">−</button><span id="botCount">0</span><button id="btnBotPlus" class="btn small">+</button></div></div>
+        </div>
+        <button id="btnStart" class="btn primary">Start Game</button>
+      </div>
+      <p id="waitMsg" class="msg">Waiting for the host to start…</p>
+      <button id="btnLeave" class="btn ghost">Leave</button>
+    </div>
+  </div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+    <div id="hitmarker"></div>
+    <div id="vignette"></div>
+    <div id="killfeed"></div>
+    <div id="topbar"><span id="goal"></span><span id="myScore"></span></div>
+    <div id="healthWrap"><div id="healthBar"></div><span id="healthText">100</span></div>
+    <div id="ammoBox"><div id="weaponName">Bow</div><div id="ammoText">6 / 6</div><div id="chiliText">🌶️ × 3</div></div>
+    <div id="slots"></div>
+    <div id="centerMsg"></div>
+    <div id="scoreboard" class="panel hidden"><h3>Scoreboard</h3><table id="scoreTable"></table></div>
+  </div>
+
+  <!-- ===== Pause ===== -->
+  <div id="pause" class="screen hidden">
+    <div class="panel pause-panel">
+      <h2>Paused</h2>
+      <p class="msg">Click below to play. (The game keeps running for your friends!)</p>
+      <button id="btnResume" class="btn primary">Click to Play</button>
+      <label class="lbl">Mouse sensitivity</label>
+      <input id="sens" type="range" min="0.5" max="3" step="0.1" value="1.2" />
+      <button id="btnQuit" class="btn ghost">Leave Game</button>
+    </div>
+  </div>
+
+  <!-- ===== End of match ===== -->
+  <div id="endScreen" class="screen hidden">
+    <div class="panel">
+      <h2 id="winnerText">Winner!</h2>
+      <table id="endTable"></table>
+      <p class="msg">Back to the lobby in a few seconds…</p>
+    </div>
+  </div>
+
+  <div id="loading" class="screen"><div class="panel"><h2>Loading yaks…</h2></div></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
